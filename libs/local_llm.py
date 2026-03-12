@@ -3,11 +3,21 @@
 from __future__ import annotations
 
 import json
+import socket
 from typing import Callable
 from urllib import error, request
 from urllib.parse import urlparse
 
 DEFAULT_LM_STUDIO_CHAT_COMPLETIONS_URL = "http://localhost:1234/v1/chat/completions"
+
+
+class LocalLLMRequestError(RuntimeError):
+    """Raised when the local LLM endpoint cannot complete a request."""
+
+    def __init__(self, message: str, *, endpoint: str, retriable: bool = False):
+        super().__init__(message)
+        self.endpoint = endpoint
+        self.retriable = retriable
 
 
 def normalize_chat_completions_url(base_url: str) -> str:
@@ -41,15 +51,35 @@ def post_chat_completion(base_url: str, payload: dict[str, object], timeout: int
         with request.urlopen(req, timeout=timeout) as response:
             body = response.read().decode("utf-8")
     except error.URLError as exc:
-        raise SystemExit(f"Failed to contact model endpoint at {endpoint}: {exc}") from exc
+        reason = getattr(exc, "reason", None)
+        retriable = isinstance(reason, (TimeoutError, socket.timeout))
+        raise LocalLLMRequestError(
+            f"Failed to contact model endpoint at {endpoint}: {exc}",
+            endpoint=endpoint,
+            retriable=retriable,
+        ) from exc
+    except TimeoutError as exc:
+        raise LocalLLMRequestError(
+            f"Timed out while waiting for model endpoint at {endpoint}: {exc}",
+            endpoint=endpoint,
+            retriable=True,
+        ) from exc
 
     try:
         parsed = json.loads(body)
     except json.JSONDecodeError as exc:
-        raise SystemExit(f"Model endpoint returned invalid JSON from {endpoint}: {body[:400]}") from exc
+        raise LocalLLMRequestError(
+            f"Model endpoint returned invalid JSON from {endpoint}: {body[:400]}",
+            endpoint=endpoint,
+            retriable=False,
+        ) from exc
 
     if not isinstance(parsed, dict):
-        raise SystemExit(f"Model endpoint returned non-object JSON from {endpoint}.")
+        raise LocalLLMRequestError(
+            f"Model endpoint returned non-object JSON from {endpoint}.",
+            endpoint=endpoint,
+            retriable=False,
+        )
     return parsed
 
 
@@ -65,9 +95,17 @@ def extract_message_content(response_payload: dict[str, object]) -> str:
     if not isinstance(message, dict):
         raise SystemExit("Model response missing 'choices[0].message' object.")
     content = message.get("content")
-    if not isinstance(content, str):
-        raise SystemExit("Model response missing string 'choices[0].message.content'.")
-    return content.strip()
+    if isinstance(content, str) and content.strip():
+        return content.strip()
+
+    reasoning_content = message.get("reasoning_content")
+    if isinstance(reasoning_content, str) and reasoning_content.strip():
+        return reasoning_content.strip()
+
+    raise SystemExit(
+        "Model response missing usable assistant text in "
+        "'choices[0].message.content' and 'choices[0].message.reasoning_content'."
+    )
 
 
 def request_chat_completion_content(
@@ -77,6 +115,7 @@ def request_chat_completion_content(
     user_content: str,
     timeout: int,
     temperature: float = 0.0,
+    response_format: dict[str, object] | None = None,
 ) -> str:
     """Send a standard system+user chat request and return assistant text content."""
     payload = {
@@ -87,6 +126,8 @@ def request_chat_completion_content(
         ],
         "temperature": temperature,
     }
+    if response_format is not None:
+        payload["response_format"] = response_format
     parsed = post_chat_completion(base_url, payload, timeout)
     return extract_message_content(parsed)
 
@@ -157,9 +198,25 @@ def request_chat_completion_content_streaming(
                 if chunk_callback is not None:
                     chunk_callback(chunk)
     except error.URLError as exc:
-        raise SystemExit(f"Failed to contact model endpoint at {endpoint}: {exc}") from exc
+        reason = getattr(exc, "reason", None)
+        retriable = isinstance(reason, (TimeoutError, socket.timeout))
+        raise LocalLLMRequestError(
+            f"Failed to contact model endpoint at {endpoint}: {exc}",
+            endpoint=endpoint,
+            retriable=retriable,
+        ) from exc
+    except TimeoutError as exc:
+        raise LocalLLMRequestError(
+            f"Timed out while waiting for model endpoint at {endpoint}: {exc}",
+            endpoint=endpoint,
+            retriable=True,
+        ) from exc
 
     content = "".join(collected).strip()
     if not content:
-        raise SystemExit("Model stream completed without translated content.")
+        raise LocalLLMRequestError(
+            "Model stream completed without translated content.",
+            endpoint=endpoint,
+            retriable=False,
+        )
     return content

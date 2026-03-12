@@ -240,6 +240,34 @@ with issue details (`type`, `severity`, detector, and evidence summary).
 python scripts/html_review.py --preprocessed /preprocessed --edits-root /mosaic/outputs --output html_review.html
 ```
 
+## Gemini Artifact To Muninn
+
+The `scripts/gemini_artifact_to_muninn.py` CLI parses Gemini conversation artifact JSON,
+extracts conversation exchanges, asks a local OpenAI-compatible model to derive atomic
+Muninn memories, and can optionally write both extracted memories and extraction failures
+into MuninnDB.
+
+```bash
+python scripts/gemini_artifact_to_muninn.py artifact.json \
+  --vault default \
+  --write-to-muninn \
+  --muninn-token "$MUNINN_TOKEN" \
+  --verbose
+```
+
+Useful flags:
+
+- `--timeout 180` sets the per-request model timeout.
+- `--extraction-retries 2` retries transient local-model failures after the initial attempt.
+- `--output-dir output/gemini_to_muninn` controls where transcript and Muninn payload artifacts are written.
+
+Artifacts:
+
+- `normalized_transcript.json` and `normalized_transcript.txt` capture the parsed conversation.
+- `muninn_payload.json` contains extracted memories ready for `muninn_remember_batch`.
+- `failed_exchanges.json` records exchanges that exhausted the retry budget.
+- `failed_muninn_payload.json` contains `issue` memories for those failed exchanges so they can be uploaded and inspected in Muninn.
+
 ## Mosaic Orchestrator (MO)
 
 The Mosaic Orchestrator ties the full tool stack together, runs the analysis sweep,
@@ -316,6 +344,47 @@ Key flags:
 - `--resolution`: `line` or `paragraph`.
 - `--output-dir`: directory for JSONL + Markdown outputs.
 - `--preprocessed`: optional pre-processing directory; paragraph mode uses `paragraphs.jsonl` when present.
+
+## Gemini Artifact to Muninn
+
+The `scripts/gemini_artifact_to_muninn.py` CLI parses a Gemini conversation artifact,
+normalizes ordered `user` and `model` text turns from `chunkedPrompt.chunks`, runs a local
+LM Studio model turn-by-turn at the exchange level, and can write the extracted memories
+directly to MuninnDB through the JSON API, with an optional SDK mode.
+
+Default extraction profile:
+
+- LM Studio URL: `http://localhost:1234/v1/chat/completions`
+- model: `huihui-qwen3.5-35b-a3b-abliterated-i1`
+- Muninn vault: `default`
+- MuninnDB URL: `http://localhost:8475`
+- Gemini thoughts: excluded unless `--include-thoughts` is passed
+- Muninn write mode: `rest` by default
+
+Install the SDK only if you want to try SDK mode:
+
+```bash
+pip install muninndb
+```
+
+Example:
+
+```bash
+python scripts/gemini_artifact_to_muninn.py sample_gemini.json \
+  --vault research \
+  --write-to-muninn \
+  --muninn-mode rest \
+  --muninn-token "$MUNINN_TOKEN"
+```
+
+Artifacts written to `output/gemini_to_muninn/` by default:
+
+- `normalized_transcript.json`
+- `normalized_transcript.txt`
+- `muninn_payload.json`
+
+Use `--dry-run` to only parse and normalize the artifact, or `--stdout-only` to print the
+final Muninn payload without writing files.
 
 ## Kokoro Paragraph Reader
 
