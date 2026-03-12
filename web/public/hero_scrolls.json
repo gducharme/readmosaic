@@ -1,0 +1,374 @@
+[
+  {
+    "key": "centrifuge",
+    "translations": {
+      "Arabic": {
+        "title": "SCROLL 01: الطرد المركزي",
+        "body": "تطبيقات المواعدة أجهزة طرد مركزي صُممت لاستخراج قيمتك."
+      },
+      "Bengali": {
+        "title": "SCROLL 01: সেন্ট্রিফিউজ",
+        "body": "ডেটিং অ্যাপগুলো তোমার মূল্য বের করে নেওয়ার জন্য বানানো সেন্ট্রিফিউজ।"
+      },
+      "Deutch": {
+        "title": "SCROLL 01: DIE ZENTRIFUGE",
+        "body": "Dating-Apps sind Zentrifugen, die dafür gebaut wurden, deinen Wert zu extrahieren."
+      },
+      "English": {
+        "title": "SCROLL 01: THE CENTRIFUGE",
+        "body": "Dating apps are centrifuges designed to extract your value."
+      },
+      "French": {
+        "title": "SCROLL 01: LA CENTRIFUGEUSE",
+        "body": "Les applications de rencontre sont des centrifugeuses conçues pour extraire ta valeur."
+      },
+      "Gujarati": {
+        "title": "SCROLL 01: સેન્ટ્રિફ્યૂજ",
+        "body": "ડેટિંગ એપ્સ એવી સેન્ટ્રિફ્યૂજ છે જે તમારી કિંમત કાઢી લેવા માટે બનાવવામાં આવી છે."
+      },
+      "Hindi": {
+        "title": "SCROLL 01: सेंट्रीफ्यूज",
+        "body": "डेटिंग ऐप्स ऐसे सेंट्रीफ्यूज हैं जिन्हें तुम्हारी कीमत निकालने के लिए बनाया गया है।"
+      },
+      "Italian": {
+        "title": "SCROLL 01: LA CENTRIFUGA",
+        "body": "Le app di incontri sono centrifughe progettate per estrarre il tuo valore."
+      },
+      "Japanese": {
+        "title": "SCROLL 01: 遠心分離機",
+        "body": "出会い系アプリは、あなたの価値を抽出するために設計された遠心分離機だ。"
+      },
+      "Korean": {
+        "title": "SCROLL 01: 원심분리기",
+        "body": "데이팅 앱은 당신의 가치를 추출하도록 설계된 원심분리기다."
+      },
+      "Mandarin_Chinese": {
+        "title": "SCROLL 01: 离心机",
+        "body": "约会应用是为榨取你的价值而设计的离心机。"
+      },
+      "Marathi": {
+        "title": "SCROLL 01: सेंट्रिफ्यूज",
+        "body": "डेटिंग अॅप्स ही तुमची किंमत काढून घेण्यासाठी तयार केलेली सेंट्रिफ्यूज आहेत."
+      },
+      "Norwegian": {
+        "title": "SCROLL 01: SENTRIFUGEN",
+        "body": "Datingapper er sentrifuger designet for å hente ut verdien din."
+      },
+      "Persian": {
+        "title": "SCROLL 01: سانتریفیوژ",
+        "body": "اپلیکیشن‌های دوستیابی سانتریفیوژهایی هستند که برای استخراج ارزش تو طراحی شده‌اند."
+      },
+      "Portuguese": {
+        "title": "SCROLL 01: A CENTRÍFUGA",
+        "body": "Os aplicativos de namoro são centrífugas projetadas para extrair o seu valor."
+      },
+      "Russian": {
+        "title": "SCROLL 01: ЦЕНТРИФУГА",
+        "body": "Приложения для знакомств — это центрифуги, созданные для извлечения твоей ценности."
+      },
+      "Spanish": {
+        "title": "SCROLL 01: LA CENTRÍFUGA",
+        "body": "Las aplicaciones de citas son centrífugas diseñadas para extraer tu valor."
+      },
+      "Tamil": {
+        "title": "SCROLL 01: மையவிலக்கு",
+        "body": "டேட்டிங் ஆப்கள் உங்கள் மதிப்பை பிழிந்து எடுக்க வடிவமைக்கப்பட்ட மையவிலக்குகள்."
+      },
+      "Telugu": {
+        "title": "SCROLL 01: సెంట్రిఫ్యూజ్",
+        "body": "డేటింగ్ యాప్‌లు మీ విలువను పీల్చి తీయడానికి రూపొందించిన సెంట్రిఫ్యూజ్‌లు."
+      },
+      "Turkish": {
+        "title": "SCROLL 01: SANTRİFÜJ",
+        "body": "Flört uygulamaları, değerini çekip almak için tasarlanmış santrifüjlerdir."
+      },
+      "Vietnamese": {
+        "title": "SCROLL 01: MÁY LY TÂM",
+        "body": "Các ứng dụng hẹn hò là những máy ly tâm được thiết kế để rút giá trị của bạn."
+      },
+      "Western_Punjabi": {
+        "title": "SCROLL 01: سینٹری فیوج",
+        "body": "ڈیٹنگ ایپس اوہ سینٹری فیوج نیں جو تہاڈی قدر نچوڑ کے کڈھن لئی بنائیاں گئیاں نیں۔"
+      }
+    }
+  },
+  {
+    "key": "theft",
+    "translations": {
+      "Arabic": {
+        "title": "SCROLL 02: السرقة",
+        "body": "أجبروك على مبادلة ذروة إمكانك البيولوجي باعتمادٍ مؤسسي ومستقبلٍ عقيم."
+      },
+      "Bengali": {
+        "title": "SCROLL 02: চুরি",
+        "body": "তারা তোমাকে তোমার সর্বোচ্চ জৈব সম্ভাবনা বদলে দিতে বাধ্য করেছে একটি কর্পোরেট সনদ আর বন্ধ্যা ভবিষ্যতের জন্য।"
+      },
+      "Deutch": {
+        "title": "SCROLL 02: DER DIEBSTAHL",
+        "body": "Sie haben dich dazu gebracht, dein biologisches Spitzenpotenzial gegen ein Unternehmenszertifikat und eine sterile Zukunft einzutauschen."
+      },
+      "English": {
+        "title": "SCROLL 02: THE THEFT",
+        "body": "They made you trade peak biological potential for a corporate credential and a sterile future."
+      },
+      "French": {
+        "title": "SCROLL 02: LE VOL",
+        "body": "Ils t’ont fait échanger ton potentiel biologique maximal contre un titre d’entreprise et un futur stérile."
+      },
+      "Gujarati": {
+        "title": "SCROLL 02: ચોરી",
+        "body": "તેમણે તમને તમારી સર્વોચ્ચ જૈવિક સંભાવના એક કોર્પોરેટ પ્રમાણપત્ર અને બાંઝ ભવિષ્ય માટે બદલવા મજબૂર કર્યા."
+      },
+      "Hindi": {
+        "title": "SCROLL 02: चोरी",
+        "body": "उन्होंने तुम्हें अपनी चरम जैविक क्षमता को एक कॉर्पोरेट प्रमाणपत्र और बाँझ भविष्य के बदले सौंपने पर मजबूर किया।"
+      },
+      "Italian": {
+        "title": "SCROLL 02: IL FURTO",
+        "body": "Ti hanno fatto scambiare il tuo massimo potenziale biologico con una credenziale aziendale e un futuro sterile."
+      },
+      "Japanese": {
+        "title": "SCROLL 02: 窃盗",
+        "body": "彼らはあなたに、生物学的な絶頂の可能性を企業の資格と不毛な未来と引き換えにさせた。"
+      },
+      "Korean": {
+        "title": "SCROLL 02: 도난",
+        "body": "그들은 당신에게 생물학적 절정의 잠재력을 기업 자격증과 불임의 미래로 바꾸게 했다."
+      },
+      "Mandarin_Chinese": {
+        "title": "SCROLL 02: 盗窃",
+        "body": "他们让你拿生物学上的巅峰潜力，去交换一张公司凭证和一个贫瘠的未来。"
+      },
+      "Marathi": {
+        "title": "SCROLL 02: चोरी",
+        "body": "त्यांनी तुम्हाला तुमची सर्वोच्च जैविक क्षमता एका कॉर्पोरेट प्रमाणपत्रासाठी आणि वंध्य भविष्यासाठी बदलायला लावली."
+      },
+      "Norwegian": {
+        "title": "SCROLL 02: TYVERIET",
+        "body": "De fikk deg til å bytte bort ditt biologiske toppotensial mot et bedriftsbevis og en steril fremtid."
+      },
+      "Persian": {
+        "title": "SCROLL 02: سرقت",
+        "body": "تو را وادار کردند اوج ظرفیت زیستی‌ات را با یک اعتبار شرکتی و آینده‌ای سترون معامله کنی."
+      },
+      "Portuguese": {
+        "title": "SCROLL 02: O ROUBO",
+        "body": "Fizeram você trocar o seu auge biológico por uma credencial corporativa e um futuro estéril."
+      },
+      "Russian": {
+        "title": "SCROLL 02: КРАЖА",
+        "body": "Тебя заставили обменять пик биологического потенциала на корпоративный сертификат и стерильное будущее."
+      },
+      "Spanish": {
+        "title": "SCROLL 02: EL ROBO",
+        "body": "Te hicieron cambiar tu potencial biológico máximo por una credencial corporativa y un futuro estéril."
+      },
+      "Tamil": {
+        "title": "SCROLL 02: திருட்டு",
+        "body": "உங்கள் உச்ச உயிரியல் திறனை ஒரு நிறுவனச் சான்றிதழுக்கும் மலட்டான எதிர்காலத்திற்கும் மாற்ற அவர்கள் உங்களைச் செய்தார்கள்."
+      },
+      "Telugu": {
+        "title": "SCROLL 02: దొంగతనం",
+        "body": "మీ శిఖర జీవశాస్త్రీయ సామర్థ్యాన్ని ఒక కార్పొరేట్ ధృవపత్రం మరియు వంధ్య భవిష్యత్తుతో మార్చుకునేలా వారు మిమ్మల్ని చేశారు."
+      },
+      "Turkish": {
+        "title": "SCROLL 02: HIRSIZLIK",
+        "body": "Sana biyolojik zirve potansiyelini kurumsal bir kimlik ve kısır bir gelecek karşılığında takas ettirdiler."
+      },
+      "Vietnamese": {
+        "title": "SCROLL 02: VỤ ĐÁNH CẮP",
+        "body": "Họ khiến bạn đổi tiềm năng sinh học đỉnh cao lấy một chứng chỉ doanh nghiệp và một tương lai vô sinh."
+      },
+      "Western_Punjabi": {
+        "title": "SCROLL 02: چوری",
+        "body": "اوہناں تہانوں مجبور کیتا جو تسی اپنی چوٹی دی حیاتیاتی صلاحیت نوں اک کارپوریٹ سند تے اک بانجھ مستقبل دے بدلے وچ دے دیو۔"
+      }
+    }
+  },
+  {
+    "key": "muzzle",
+    "translations": {
+      "Arabic": {
+        "title": "SCROLL 03: الكمامة",
+        "body": "المساواة هي كمامة ديناميكية حرارية لنوع نسي كيف ينمو."
+      },
+      "Bengali": {
+        "title": "SCROLL 03: মুখবন্ধনী",
+        "body": "সমতা হলো সেই তাপগতীয় মুখবন্ধনী, যে প্রজাতি কীভাবে বেড়ে উঠতে হয় তা ভুলে গেছে।"
+      },
+      "Deutch": {
+        "title": "SCROLL 03: DER MAULKORB",
+        "body": "Gleichheit ist der thermodynamische Maulkorb einer Spezies, die vergessen hat, wie man wächst."
+      },
+      "English": {
+        "title": "SCROLL 03: THE MUZZLE",
+        "body": "Equality is the thermodynamic muzzle of a species that has forgotten how to grow."
+      },
+      "French": {
+        "title": "SCROLL 03: LA MUSSELIÈRE",
+        "body": "L’égalité est la muselière thermodynamique d’une espèce qui a oublié comment croître."
+      },
+      "Gujarati": {
+        "title": "SCROLL 03: મોંબંધણ",
+        "body": "સમાનતા એ એવી પ્રજાતિનું ઉષ્માગતિશાસ્ત્રીય મોંબંધણ છે જેણે વધવું કેવી રીતે તે ભૂલી ગઈ છે."
+      },
+      "Hindi": {
+        "title": "SCROLL 03: थूथनी",
+        "body": "समानता उस प्रजाति की ऊष्मागतिक थूथनी है जो बढ़ना भूल चुकी है।"
+      },
+      "Italian": {
+        "title": "SCROLL 03: LA MUSERUOLA",
+        "body": "L’uguaglianza è la museruola termodinamica di una specie che ha dimenticato come crescere."
+      },
+      "Japanese": {
+        "title": "SCROLL 03: 口輪",
+        "body": "平等は、成長の仕方を忘れた種にかけられた熱力学的な口輪だ。"
+      },
+      "Korean": {
+        "title": "SCROLL 03: 재갈",
+        "body": "평등은 성장하는 법을 잊어버린 종의 열역학적 재갈이다."
+      },
+      "Mandarin_Chinese": {
+        "title": "SCROLL 03: 口套",
+        "body": "平等是一种忘记如何生长的物种的热力学口套。"
+      },
+      "Marathi": {
+        "title": "SCROLL 03: तोंडपट्टी",
+        "body": "समता ही वाढायचे कसे ते विसरलेल्या प्रजातीची ऊष्मागतिक तोंडपट्टी आहे."
+      },
+      "Norwegian": {
+        "title": "SCROLL 03: MUNNKURVEN",
+        "body": "Likhet er den termodynamiske munnkurven til en art som har glemt hvordan den skal vokse."
+      },
+      "Persian": {
+        "title": "SCROLL 03: پوزه‌بند",
+        "body": "برابری پوزه‌بند ترمودینامیکیِ گونه‌ای است که فراموش کرده چگونه رشد کند."
+      },
+      "Portuguese": {
+        "title": "SCROLL 03: A MORDAÇA",
+        "body": "A igualdade é a mordaça termodinâmica de uma espécie que esqueceu como crescer."
+      },
+      "Russian": {
+        "title": "SCROLL 03: НАМОРДНИК",
+        "body": "Равенство — это термодинамический намордник вида, который забыл, как расти."
+      },
+      "Spanish": {
+        "title": "SCROLL 03: EL BOZAL",
+        "body": "La igualdad es el bozal termodinámico de una especie que ha olvidado cómo crecer."
+      },
+      "Tamil": {
+        "title": "SCROLL 03: வாய்க்காப்பு",
+        "body": "சமத்துவம் என்பது வளர்வது எப்படி என்பதை மறந்துவிட்ட ஒரு இனத்தின் வெப்ப இயக்க வாய்க்காப்பு."
+      },
+      "Telugu": {
+        "title": "SCROLL 03: మూతిపట్టీ",
+        "body": "సమానత్వం అనేది ఎలా పెరగాలో మర్చిపోయిన ఒక జాతికి వేసిన ఉష్ణగతిక మూతిపట్టీ."
+      },
+      "Turkish": {
+        "title": "SCROLL 03: AĞIZLIK",
+        "body": "Eşitlik, nasıl büyüyeceğini unutmuş bir türün termodinamik ağızlığıdır."
+      },
+      "Vietnamese": {
+        "title": "SCROLL 03: RỌ MÕM",
+        "body": "Bình đẳng là chiếc rọ mõm nhiệt động lực học của một loài đã quên cách lớn lên."
+      },
+      "Western_Punjabi": {
+        "title": "SCROLL 03: تھوتھنی",
+        "body": "مساوات اوہ حرارتی طبیعیاتی تھوتھنی اے اک ایسی نسل دی جس نوں ودھنا بھل گیا اے۔"
+      }
+    }
+  },
+  {
+    "key": "operator",
+    "translations": {
+      "Arabic": {
+        "title": "SCROLL 04: المُشغِّل",
+        "body": "لقد انهارت الأرضيات؛ لا طريق إلى الأعلى، فقط الأزرق العميق."
+      },
+      "Bengali": {
+        "title": "SCROLL 04: অপারেটর",
+        "body": "মেঝেগুলো ভেঙে পড়েছে; ফিরে ওঠার কোনো পথ নেই, শুধু গভীর নীল।"
+      },
+      "Deutch": {
+        "title": "SCROLL 04: DER BEDIENER",
+        "body": "Die Böden sind weggefallen; es gibt keinen Weg zurück nach oben, nur tiefes Blau."
+      },
+      "English": {
+        "title": "SCROLL 04: THE OPERATOR",
+        "body": "The floors have fallen away; there is no way back up, only deep blue."
+      },
+      "French": {
+        "title": "SCROLL 04: L’OPÉRATEUR",
+        "body": "Les planchers ont disparu ; aucun retour n’est possible, seulement le bleu profond."
+      },
+      "Gujarati": {
+        "title": "SCROLL 04: સંચાલક",
+        "body": "માળાં ખસી ગયા છે; પાછા ઉપર જવાનો કોઈ રસ્તો નથી, ફક્ત ઊંડો નીલો."
+      },
+      "Hindi": {
+        "title": "SCROLL 04: संचालक",
+        "body": "फर्श गिर चुके हैं; ऊपर लौटने का कोई रास्ता नहीं, सिर्फ गहरा नीला।"
+      },
+      "Italian": {
+        "title": "SCROLL 04: L’OPERATORE",
+        "body": "I pavimenti sono crollati; non c’è modo di risalire, solo blu profondo."
+      },
+      "Japanese": {
+        "title": "SCROLL 04: 操作者",
+        "body": "床はすでに崩れ落ちた。上へ戻る道はなく、あるのは深い青だけだ。"
+      },
+      "Korean": {
+        "title": "SCROLL 04: 운영자",
+        "body": "바닥은 이미 무너져 내렸다. 다시 올라갈 길은 없고, 오직 깊은 푸름만 있다."
+      },
+      "Mandarin_Chinese": {
+        "title": "SCROLL 04: 操作员",
+        "body": "地板已经塌陷；再也没有向上的路，只有深蓝。"
+      },
+      "Marathi": {
+        "title": "SCROLL 04: संचालक",
+        "body": "मजले कोसळून गेले आहेत; वर परत जाण्याचा मार्ग नाही, फक्त गडद निळाई."
+      },
+      "Norwegian": {
+        "title": "SCROLL 04: OPERATØREN",
+        "body": "Gulvene har falt bort; det finnes ingen vei opp igjen, bare dyp blå."
+      },
+      "Persian": {
+        "title": "SCROLL 04: اپراتور",
+        "body": "کف‌ها فرو ریخته‌اند؛ راهی برای بازگشت به بالا نیست، فقط آبیِ عمیق."
+      },
+      "Portuguese": {
+        "title": "SCROLL 04: O OPERADOR",
+        "body": "O chão caiu; não há caminho de volta para cima, apenas azul profundo."
+      },
+      "Russian": {
+        "title": "SCROLL 04: ОПЕРАТОР",
+        "body": "Полы уже рухнули; пути наверх нет, только глубокая синева."
+      },
+      "Spanish": {
+        "title": "SCROLL 04: EL OPERADOR",
+        "body": "Los pisos han caído; no hay forma de volver arriba, solo azul profundo."
+      },
+      "Tamil": {
+        "title": "SCROLL 04: இயக்குபவர்",
+        "body": "தளங்கள் சரிந்து விட்டன; மீண்டும் மேலே செல்ல வழியில்லை, ஆழ்ந்த நீலம்தான்."
+      },
+      "Telugu": {
+        "title": "SCROLL 04: ఆపరేటర్",
+        "body": "నేలలు కూలిపోయాయి; మళ్లీ పైకి వెళ్లే మార్గం లేదు, లోతైన నీలమే ఉంది."
+      },
+      "Turkish": {
+        "title": "SCROLL 04: OPERATÖR",
+        "body": "Zeminler çöktü; yukarıya geri dönüş yok, sadece derin mavi var."
+      },
+      "Vietnamese": {
+        "title": "SCROLL 04: NGƯỜI VẬN HÀNH",
+        "body": "Sàn đã sụp xuống; không còn đường quay lên, chỉ còn màu xanh thẳm."
+      },
+      "Western_Punjabi": {
+        "title": "SCROLL 04: آپریٹر",
+        "body": "فرش ڈھہہ چکے نیں؛ واپس اُتے جان دا کوئی رستہ نئیں، صرف گہرا نیلا۔"
+      }
+    }
+  }
+]

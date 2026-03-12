@@ -38,5 +38,13 @@
   "loading.editor": "جارٍ تحميل المحرر...",
   "editor.save": "حفظ إلى القرص",
   "editor.saving": "جارٍ الحفظ...",
-  "editor.saved": "تم الحفظ."
+  "editor.saved": "تم الحفظ.",
+  "preface.complete": "اكتملت المقدمة",
+  "gate.title": "لرؤية نقطة التباعد، أدخل الرمز [SIGNAL].",
+  "gate.description": "الرمز مُعطى هنا. أدخل SIGNAL للمتابعة.",
+  "gate.enter": "إدخال",
+  "gate.enterCode": "أدخل SIGNAL",
+  "gate.authorizing": "جارٍ التحقق من SIGNAL...",
+  "gate.signalRequired": "أدخل SIGNAL للمتابعة.",
+  "gate.signalInvalid": "تم رفض SIGNAL."
 }

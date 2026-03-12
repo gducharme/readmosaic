@@ -38,5 +38,13 @@
   "loading.editor": "ఎడిటర్ లోడ్ అవుతోంది...",
   "editor.save": "డిస్క్‌కు సేవ్ చేయండి",
   "editor.saving": "సేవ్ చేస్తోంది...",
-  "editor.saved": "సేవ్ అయింది."
+  "editor.saved": "సేవ్ అయింది.",
+  "preface.complete": "ముఖపీఠిక పూర్తైంది",
+  "gate.title": "విభేద బిందువును చూడడానికి [SIGNAL] కోడ్‌ను నమోదు చేయండి.",
+  "gate.description": "కోడ్ ఇక్కడ ఇచ్చబడింది. కొనసాగడానికి SIGNAL నమోదు చేయండి.",
+  "gate.enter": "నమోదు చేయి",
+  "gate.enterCode": "SIGNAL నమోదు చేయండి",
+  "gate.authorizing": "SIGNAL ధృవీకరిస్తోంది...",
+  "gate.signalRequired": "కొనసాగడానికి SIGNAL నమోదు చేయండి.",
+  "gate.signalInvalid": "SIGNAL తిరస్కరించబడింది."
 }

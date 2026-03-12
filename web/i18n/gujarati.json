@@ -38,5 +38,13 @@
   "loading.editor": "એડિટર લોડ થઈ રહ્યો છે...",
   "editor.save": "ડિસ્કમાં સાચવો",
   "editor.saving": "સાચવી રહ્યા છીએ...",
-  "editor.saved": "સાચવાયું."
+  "editor.saved": "સાચવાયું.",
+  "preface.complete": "પ્રસ્તાવના પૂર્ણ",
+  "gate.title": "વિભાજન બિંદુ જોવા માટે કોડ [SIGNAL] દાખલ કરો.",
+  "gate.description": "કોડ અહીં આપેલો છે. આગળ વધવા SIGNAL દાખલ કરો.",
+  "gate.enter": "દાખલ કરો",
+  "gate.enterCode": "SIGNAL દાખલ કરો",
+  "gate.authorizing": "SIGNAL ચકાસી રહ્યું છે...",
+  "gate.signalRequired": "આગળ વધવા SIGNAL દાખલ કરો.",
+  "gate.signalInvalid": "SIGNAL નામંજૂર થયું."
 }

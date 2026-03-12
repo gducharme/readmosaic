@@ -38,5 +38,13 @@
   "loading.editor": "正在加载编辑器...",
   "editor.save": "保存到磁盘",
   "editor.saving": "正在保存...",
-  "editor.saved": "已保存。"
+  "editor.saved": "已保存。",
+  "preface.complete": "序言完成",
+  "gate.title": "要查看分岔点，请输入代码 [SIGNAL]。",
+  "gate.description": "代码已给出。输入 SIGNAL 以继续。",
+  "gate.enter": "输入",
+  "gate.enterCode": "输入 SIGNAL",
+  "gate.authorizing": "正在验证 SIGNAL...",
+  "gate.signalRequired": "输入 SIGNAL 以继续。",
+  "gate.signalInvalid": "SIGNAL 被拒绝。"
 }

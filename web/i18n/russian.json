@@ -38,5 +38,13 @@
   "loading.editor": "Загрузка редактора...",
   "editor.save": "СОХРАНИТЬ НА ДИСК",
   "editor.saving": "Сохранение...",
-  "editor.saved": "Сохранено."
+  "editor.saved": "Сохранено.",
+  "preface.complete": "ПРЕДИСЛОВИЕ ЗАВЕРШЕНО",
+  "gate.title": "Чтобы увидеть Точку Расхождения, введите код [SIGNAL].",
+  "gate.description": "Код дан здесь. Введите SIGNAL, чтобы продолжить.",
+  "gate.enter": "ВВЕСТИ",
+  "gate.enterCode": "ВВЕДИТЕ SIGNAL",
+  "gate.authorizing": "ПРОВЕРКА SIGNAL...",
+  "gate.signalRequired": "Введите SIGNAL, чтобы продолжить.",
+  "gate.signalInvalid": "SIGNAL отклонён."
 }

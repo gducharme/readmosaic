@@ -38,5 +38,13 @@
   "loading.editor": "संपादक लोड होत आहे...",
   "editor.save": "डिस्कवर जतन करा",
   "editor.saving": "जतन करत आहोत...",
-  "editor.saved": "जतन झाले."
+  "editor.saved": "जतन झाले.",
+  "preface.complete": "प्रस्तावना पूर्ण",
+  "gate.title": "विभाजनबिंदू पाहण्यासाठी [SIGNAL] हा कोड टाका.",
+  "gate.description": "कोड इथे दिला आहे. पुढे जाण्यासाठी SIGNAL टाका.",
+  "gate.enter": "टाका",
+  "gate.enterCode": "SIGNAL टाका",
+  "gate.authorizing": "SIGNAL पडताळत आहे...",
+  "gate.signalRequired": "पुढे जाण्यासाठी SIGNAL टाका.",
+  "gate.signalInvalid": "SIGNAL नाकारला गेला."
 }

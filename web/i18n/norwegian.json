@@ -38,5 +38,13 @@
   "loading.editor": "Laster redigerer...",
   "editor.save": "LAGRE TIL DISK",
   "editor.saving": "Lagrer...",
-  "editor.saved": "Lagret."
+  "editor.saved": "Lagret.",
+  "preface.complete": "FORORD FULLFØRT",
+  "gate.title": "For å se divergenspunktet, skriv inn koden [SIGNAL].",
+  "gate.description": "Koden er gitt her. Skriv inn SIGNAL for å fortsette.",
+  "gate.enter": "SKRIV INN",
+  "gate.enterCode": "SKRIV INN SIGNAL",
+  "gate.authorizing": "KONTROLLERER SIGNAL...",
+  "gate.signalRequired": "Skriv inn SIGNAL for å fortsette.",
+  "gate.signalInvalid": "SIGNAL avvist."
 }

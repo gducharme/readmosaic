@@ -38,5 +38,13 @@
   "loading.editor": "এডিটর লোড হচ্ছে...",
   "editor.save": "ডিস্কে সংরক্ষণ",
   "editor.saving": "সংরক্ষণ করা হচ্ছে...",
-  "editor.saved": "সংরক্ষিত।"
+  "editor.saved": "সংরক্ষিত।",
+  "preface.complete": "ভূমিকা সম্পূর্ণ",
+  "gate.title": "বিভাজনের বিন্দু দেখতে কোড [SIGNAL] লিখুন।",
+  "gate.description": "কোডটি দেওয়া আছে। এগোতে SIGNAL লিখুন।",
+  "gate.enter": "প্রবেশ",
+  "gate.enterCode": "SIGNAL লিখুন",
+  "gate.authorizing": "SIGNAL যাচাই করা হচ্ছে...",
+  "gate.signalRequired": "এগোতে SIGNAL লিখুন।",
+  "gate.signalInvalid": "SIGNAL গ্রহণ করা হয়নি।"
 }

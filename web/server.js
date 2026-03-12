@@ -7,7 +7,10 @@ const PORT = process.env.PORT || 3000;
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const ROOT_CODE = process.env.ROOT_CODE || 'root';
 const ARCHIVIST_CODE = process.env.ARCHIVIST_CODE || 'archivist';
+const SIGNAL_CODE = process.env.SIGNAL_CODE || 'SIGNAL';
 const TRUST_PROXY = process.env.TRUST_PROXY || '0';
+const PREFACE_FILE = '001-preface.md';
+const CHAPTER_ONE_FILE = '002-Chapter1.md';
 
 if (TRUST_PROXY === '1') {
   app.set('trust proxy', 1);
@@ -104,10 +107,20 @@ function requireApiAuth(req, res, next) {
 
 async function getLanguages() {
   const entries = await fs.readdir(DATA_DIR, { withFileTypes: true });
-  return entries
+  const candidateLanguages = entries
     .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .sort((a, b) => a.localeCompare(b));
+    .map((entry) => entry.name);
+
+  const checks = await Promise.all(candidateLanguages.map(async (lang) => {
+    try {
+      const stat = await fs.stat(contentPath(lang, PREFACE_FILE));
+      return stat.isFile() ? lang : null;
+    } catch (_error) {
+      return null;
+    }
+  }));
+
+  return checks.filter(Boolean).sort((a, b) => a.localeCompare(b));
 }
 
 async function getChapters(lang) {
@@ -125,6 +138,18 @@ function contentPath(lang, file) {
   validateSegment(file, 'file');
 
   return path.join(DATA_DIR, lang, file);
+}
+
+function isPublicContentFile(file) {
+  return file === PREFACE_FILE;
+}
+
+function isSignalProtectedFile(file) {
+  return file === CHAPTER_ONE_FILE;
+}
+
+function hasValidSignal(req) {
+  return (req.get('x-signal-code') || '').trim() === SIGNAL_CODE;
 }
 
 async function writeMarkdownAtomic(filePath, markdown) {
@@ -288,10 +313,12 @@ app.get('/i18n/:lang', async (req, res, next) => {
   }
 });
 
-app.use('/api', requireApiAuth);
-
 app.get('/api/whoami', (req, res) => {
-  res.json({ role: req.userRole });
+  const role = roleFromCode(req);
+  if (!role) {
+    return res.status(401).json({ error: 'Unauthorized.' });
+  }
+  return res.json({ role });
 });
 
 app.get('/api/langs', async (_req, res, next) => {
@@ -314,6 +341,15 @@ app.get('/api/chapters/:lang', async (req, res, next) => {
 
 app.get('/api/content/:lang/:file', async (req, res, next) => {
   try {
+    const requestedFile = req.params.file.trim();
+    if (isSignalProtectedFile(requestedFile) && !hasValidSignal(req)) {
+      return res.status(401).json({ error: 'Unauthorized.', code: 'signal_required' });
+    }
+
+    if (!isPublicContentFile(requestedFile) && !isSignalProtectedFile(requestedFile)) {
+      return res.status(404).json({ error: 'Resource not found.' });
+    }
+
     const filePath = contentPath(req.params.lang, req.params.file);
     const text = await fs.readFile(filePath, 'utf8');
     res.type('text/plain').send(text);
@@ -322,7 +358,16 @@ app.get('/api/content/:lang/:file', async (req, res, next) => {
   }
 });
 
-app.post('/api/content/:lang/:file', async (req, res, next) => {
+app.post('/api/unlock/chapter1', (req, res) => {
+  const code = typeof req.body?.code === 'string' ? req.body.code.trim() : '';
+  if (code !== SIGNAL_CODE) {
+    return res.status(401).json({ error: 'Unauthorized.', code: 'signal_invalid' });
+  }
+
+  return res.json({ ok: true });
+});
+
+app.post('/api/content/:lang/:file', requireApiAuth, async (req, res, next) => {
   try {
     if (req.userRole !== 'archivist') {
       return res.status(403).json({ error: 'Forbidden: archivist code required for writes.' });
@@ -399,7 +444,7 @@ async function start() {
       throw new Error(`DATA_DIR is not a directory: ${DATA_DIR}`);
     }
 
-    app.listen(PORT, () => {
+    return app.listen(PORT, () => {
       console.log(`Mosaic Terminal listening on http://localhost:${PORT}`);
     });
   } catch (error) {
@@ -409,4 +454,8 @@ async function start() {
   }
 }
 
-start();
+module.exports = { app, start };
+
+if (require.main === module) {
+  start();
+}

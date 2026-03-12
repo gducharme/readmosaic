@@ -38,5 +38,13 @@
   "loading.editor": "Caricamento editor...",
   "editor.save": "SALVA SU DISCO",
   "editor.saving": "Salvataggio...",
-  "editor.saved": "Salvato."
+  "editor.saved": "Salvato.",
+  "preface.complete": "PREFAZIONE COMPLETATA",
+  "gate.title": "Per vedere il Punto di Divergenza, inserisci il codice [SIGNAL].",
+  "gate.description": "Il codice è dato qui. Inserisci SIGNAL per continuare.",
+  "gate.enter": "INSERISCI",
+  "gate.enterCode": "INSERISCI SIGNAL",
+  "gate.authorizing": "VERIFICA DI SIGNAL...",
+  "gate.signalRequired": "Inserisci SIGNAL per continuare.",
+  "gate.signalInvalid": "SIGNAL respinto."
 }
