@@ -38,5 +38,13 @@
   "loading.editor": "エディタを読み込み中...",
   "editor.save": "ディスクに保存",
   "editor.saving": "保存中...",
-  "editor.saved": "保存しました。"
+  "editor.saved": "保存しました。",
+  "preface.complete": "序文完了",
+  "gate.title": "分岐点を見るには、コード [SIGNAL] を入力してください。",
+  "gate.description": "コードはここに示されています。続けるには SIGNAL を入力してください。",
+  "gate.enter": "入力",
+  "gate.enterCode": "SIGNAL を入力",
+  "gate.authorizing": "SIGNAL を確認中...",
+  "gate.signalRequired": "続けるには SIGNAL を入力してください。",
+  "gate.signalInvalid": "SIGNAL は拒否されました。"
 }

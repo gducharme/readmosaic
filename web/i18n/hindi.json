@@ -38,5 +38,13 @@
   "loading.editor": "संपादक लोड हो रहा है...",
   "editor.save": "डिस्क पर सहेजें",
   "editor.saving": "सहेजा जा रहा है...",
-  "editor.saved": "सहेजा गया।"
+  "editor.saved": "सहेजा गया।",
+  "preface.complete": "प्रस्तावना पूर्ण",
+  "gate.title": "पॉइंट ऑफ डाइवर्जेन्स देखने के लिए कोड [SIGNAL] दर्ज करें।",
+  "gate.description": "कोड यहीं दिया गया है। आगे बढ़ने के लिए SIGNAL दर्ज करें।",
+  "gate.enter": "दर्ज करें",
+  "gate.enterCode": "SIGNAL दर्ज करें",
+  "gate.authorizing": "SIGNAL की जाँच हो रही है...",
+  "gate.signalRequired": "आगे बढ़ने के लिए SIGNAL दर्ज करें।",
+  "gate.signalInvalid": "SIGNAL अस्वीकृत।"
 }

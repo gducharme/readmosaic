@@ -38,5 +38,13 @@
   "loading.editor": "에디터 불러오는 중...",
   "editor.save": "디스크에 저장",
   "editor.saving": "저장 중...",
-  "editor.saved": "저장됨."
+  "editor.saved": "저장됨.",
+  "preface.complete": "서문 완료",
+  "gate.title": "분기 지점을 보려면 코드 [SIGNAL]을 입력하십시오.",
+  "gate.description": "코드는 여기 주어져 있습니다. 계속하려면 SIGNAL을 입력하십시오.",
+  "gate.enter": "입력",
+  "gate.enterCode": "SIGNAL 입력",
+  "gate.authorizing": "SIGNAL 확인 중...",
+  "gate.signalRequired": "계속하려면 SIGNAL을 입력하십시오.",
+  "gate.signalInvalid": "SIGNAL이 거부되었습니다."
 }

@@ -38,5 +38,13 @@
   "loading.editor": "ⴰⵙⴰⵍⵉ ⵏ ⵓⵎⴰⵙⵙⴰⵏ...",
   "editor.save": "ⵙⴽⵍⵙ ⵖⵔ ⵓⴹⵉⵙⴽ",
   "editor.saving": "ⴰⵙⴽⵍⵙ...",
-  "editor.saved": "ⵉⵜⵜⵓⵙⴽⵍⵙ."
+  "editor.saved": "ⵉⵜⵜⵓⵙⴽⵍⵙ.",
+  "preface.complete": "ⴰⵣⵡⴰⵔ ⵉⵎⴷⴰ",
+  "gate.title": "ⴱⴰⵛ ⴰⴷ ⵜⵣⵔⴷ ⵜⴰⵏⵇⵇⵉⴹⵜ ⵏ ⵓⴱⵔⵉⴷ, ⵙⴽⵛⵎ ⴰⴽⵓⴷ [SIGNAL].",
+  "gate.description": "ⴰⴽⵓⴷ ⵉⵜⵜⵓⵏⴼⴽ ⴷⴰ. ⵙⴽⵛⵎ SIGNAL ⴱⴰⵛ ⴰⴷ ⵜⴽⵎⵎⵍⴷ.",
+  "gate.enter": "ⵙⴽⵛⵎ",
+  "gate.enterCode": "ⵙⴽⵛⵎ SIGNAL",
+  "gate.authorizing": "ⴰⵔ ⵉⵜⵜⵓⵙⵏⵇⴷ SIGNAL...",
+  "gate.signalRequired": "ⵙⴽⵛⵎ SIGNAL ⴱⴰⵛ ⴰⴷ ⵜⴽⵎⵎⵍⴷ.",
+  "gate.signalInvalid": "SIGNAL ⵢⵜⵜⵓⴳⵉ."
 }

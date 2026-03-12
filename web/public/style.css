@@ -41,6 +41,7 @@ body {
   align-items: center;
   justify-content: center;
   scrollbar-width: none;
+  overflow: hidden;
 }
 
 body::-webkit-scrollbar,
@@ -61,6 +62,11 @@ body::-webkit-scrollbar,
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  background:
+    radial-gradient(circle at top left, rgba(17, 153, 255, 0.08), transparent 42%),
+    radial-gradient(circle at bottom right, rgba(17, 153, 255, 0.06), transparent 38%),
+    var(--bg);
+  overflow: hidden;
 }
 
 h1,
@@ -122,11 +128,98 @@ button:hover,
   gap: 0.5rem;
 }
 
+.hero-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  gap: 1rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.hero-copy,
+.language-panel,
+.postlude {
+  border: 1px solid var(--border);
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(17, 153, 255, 0.04), transparent 28%);
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+.hero-kicker,
+.gate-label {
+  letter-spacing: 0.18em;
+  font-size: 0.8rem;
+  opacity: 0.74;
+}
+
+.hero-title {
+  margin: 0 0 0.35rem;
+  letter-spacing: 0.16em;
+  font-size: 0.82rem;
+  opacity: 0.78;
+  transition: opacity 220ms ease, filter 220ms ease, transform 220ms ease;
+}
+
+.hero-line {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.7rem);
+  line-height: 1.08;
+  min-height: 4.6em;
+  transition: opacity 220ms ease, filter 220ms ease, transform 220ms ease;
+}
+
+.hero-title.is-decomposing,
+.hero-line.is-decomposing {
+  opacity: 0.18;
+  filter: blur(6px);
+  transform: translateY(6px) skewX(-8deg);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.listen-button[disabled] {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+.hero-note,
+.language-intro {
+  opacity: 0.76;
+}
+
+.language-panel {
+  overflow: auto;
+}
+
 .option,
 .nav-link {
   border: 1px solid var(--border);
   padding: 0.45rem 0.6rem;
   user-select: none;
+}
+
+.language-option {
+  font-family: 'Noto Sans', 'Noto Sans Arabic', 'Noto Sans JP', 'Noto Sans KR', 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-shadow: none;
+  text-align: left;
+  unicode-bidi: plaintext;
+}
+
+.language-option.is-rtl {
+  text-align: right;
 }
 
 .terminal-screen {
@@ -135,6 +228,7 @@ button:hover,
   flex: 1;
   overflow: hidden;
   line-height: 1.45;
+  min-height: 0;
 }
 
 .terminal-screen h1,
@@ -150,6 +244,7 @@ button:hover,
   display: flex;
   justify-content: space-between;
   margin-top: auto;
+  gap: 0.75rem;
 }
 
 .status {
@@ -203,6 +298,15 @@ button:hover,
   min-width: 88px;
 }
 
+.gate-prompt {
+  margin: auto;
+  width: min(620px, 100%);
+}
+
+.postlude {
+  margin: auto 0;
+}
+
 
 .terminal-screen.is-rtl {
   direction: rtl;
@@ -229,4 +333,25 @@ button:hover,
   direction: rtl;
   text-align: right;
   unicode-bidi: plaintext;
+}
+
+@media (max-width: 860px) {
+  body {
+    align-items: stretch;
+  }
+
+  .terminal {
+    width: 100vw;
+    height: 100vh;
+    border: 0;
+    padding: 1rem;
+  }
+
+  .hero-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-line {
+    min-height: 3.2em;
+  }
 }

@@ -38,5 +38,13 @@
   "loading.editor": "Loading editor...",
   "editor.save": "SAVE TO DISK",
   "editor.saving": "Saving...",
-  "editor.saved": "Saved."
+  "editor.saved": "Saved.",
+  "preface.complete": "PREFACE COMPLETE",
+  "gate.title": "To see the Point of Divergence, enter the code [SIGNAL].",
+  "gate.description": "The code is given. Enter SIGNAL to continue.",
+  "gate.enter": "ENTER",
+  "gate.enterCode": "ENTER SIGNAL",
+  "gate.authorizing": "VERIFYING SIGNAL...",
+  "gate.signalRequired": "Enter SIGNAL to continue.",
+  "gate.signalInvalid": "SIGNAL rejected."
 }

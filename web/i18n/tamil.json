@@ -38,5 +38,13 @@
   "loading.editor": "திருத்தி ஏற்றப்படுகிறது...",
   "editor.save": "வட்டில் சேமி",
   "editor.saving": "சேமிக்கப்படுகிறது...",
-  "editor.saved": "சேமிக்கப்பட்டது."
+  "editor.saved": "சேமிக்கப்பட்டது.",
+  "preface.complete": "முன்னுரை முடிந்தது",
+  "gate.title": "வேறுபாட்டு புள்ளியை காண, [SIGNAL] குறியீட்டை உள்ளிடுங்கள்.",
+  "gate.description": "குறியீடு இங்கே கொடுக்கப்பட்டுள்ளது. தொடர SIGNAL ஐ உள்ளிடுங்கள்.",
+  "gate.enter": "உள்ளிடு",
+  "gate.enterCode": "SIGNAL ஐ உள்ளிடுங்கள்",
+  "gate.authorizing": "SIGNAL சரிபார்க்கப்படுகிறது...",
+  "gate.signalRequired": "தொடர SIGNAL ஐ உள்ளிடுங்கள்.",
+  "gate.signalInvalid": "SIGNAL நிராகரிக்கப்பட்டது."
 }

@@ -38,5 +38,13 @@
   "loading.editor": "Editor yukleniyor...",
   "editor.save": "DISKE KAYDET",
   "editor.saving": "Kaydediliyor...",
-  "editor.saved": "Kaydedildi."
+  "editor.saved": "Kaydedildi.",
+  "preface.complete": "ÖNSÖZ TAMAMLANDI",
+  "gate.title": "Ayrışma Noktasını görmek için [SIGNAL] kodunu girin.",
+  "gate.description": "Kod burada verilmiştir. Devam etmek için SIGNAL girin.",
+  "gate.enter": "GİR",
+  "gate.enterCode": "SIGNAL GİRİN",
+  "gate.authorizing": "SIGNAL DOĞRULANIYOR...",
+  "gate.signalRequired": "Devam etmek için SIGNAL girin.",
+  "gate.signalInvalid": "SIGNAL reddedildi."
 }

@@ -38,5 +38,13 @@
   "loading.editor": "Chargement de l'éditeur...",
   "editor.save": "ENREGISTRER SUR DISQUE",
   "editor.saving": "Enregistrement...",
-  "editor.saved": "Enregistré."
+  "editor.saved": "Enregistré.",
+  "preface.complete": "PRÉFACE TERMINÉE",
+  "gate.title": "Pour voir le Point de Divergence, entrez le code [SIGNAL].",
+  "gate.description": "Le code vous est donné. Entrez SIGNAL pour continuer.",
+  "gate.enter": "ENTRER",
+  "gate.enterCode": "ENTREZ SIGNAL",
+  "gate.authorizing": "VÉRIFICATION DE SIGNAL...",
+  "gate.signalRequired": "Entrez SIGNAL pour continuer.",
+  "gate.signalInvalid": "SIGNAL rejeté."
 }

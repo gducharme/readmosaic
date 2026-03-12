@@ -38,5 +38,13 @@
   "loading.editor": "در حال بارگذاری ویرایشگر...",
   "editor.save": "ذخیره روی دیسک",
   "editor.saving": "در حال ذخیره...",
-  "editor.saved": "ذخیره شد."
+  "editor.saved": "ذخیره شد.",
+  "preface.complete": "پیشگفتار کامل شد",
+  "gate.title": "برای دیدن نقطهٔ واگرایی، کد [SIGNAL] را وارد کنید.",
+  "gate.description": "کد همین‌جا داده شده است. برای ادامه SIGNAL را وارد کنید.",
+  "gate.enter": "وارد کنید",
+  "gate.enterCode": "SIGNAL را وارد کنید",
+  "gate.authorizing": "در حال بررسی SIGNAL...",
+  "gate.signalRequired": "برای ادامه SIGNAL را وارد کنید.",
+  "gate.signalInvalid": "SIGNAL رد شد."
 }

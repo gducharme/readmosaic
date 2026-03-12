@@ -38,5 +38,13 @@
   "loading.editor": "Dang tai trinh sua...",
   "editor.save": "LUU VAO DIA",
   "editor.saving": "Dang luu...",
-  "editor.saved": "Da luu."
+  "editor.saved": "Da luu.",
+  "preface.complete": "LỜI TỰA ĐÃ HOÀN TẤT",
+  "gate.title": "Để xem Điểm Phân Kỳ, hãy nhập mã [SIGNAL].",
+  "gate.description": "Mã đã được cho sẵn. Hãy nhập SIGNAL để tiếp tục.",
+  "gate.enter": "NHẬP",
+  "gate.enterCode": "NHẬP SIGNAL",
+  "gate.authorizing": "ĐANG XÁC MINH SIGNAL...",
+  "gate.signalRequired": "Hãy nhập SIGNAL để tiếp tục.",
+  "gate.signalInvalid": "SIGNAL bị từ chối."
 }
