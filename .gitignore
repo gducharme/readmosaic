@@ -36,6 +36,7 @@ pip-wheel-metadata/
 
 node_modules/
 web/node_modules/
+web/test-results/
 
 
 outputs/

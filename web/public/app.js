@@ -8,6 +8,15 @@ const DAY_SCHEME = 'day';
 const NIGHT_SCHEME = 'night';
 const HERO_ROTATE_MS = 4800;
 const HERO_DECOMPOSE_MS = 460;
+const SWIPE_HINT_STORAGE_KEY = 'mosaic-swipe-hint-seen';
+const MOBILE_READER_MEDIA = '(max-width: 860px)';
+const COARSE_POINTER_MEDIA = '(pointer: coarse)';
+const SWIPE_EDGE_GUARD_PX = 32;
+const SWIPE_HORIZONTAL_THRESHOLD_PX = 72;
+const SWIPE_VERTICAL_LIMIT_PX = 40;
+const SWIPE_DOMINANCE_RATIO = 1.8;
+const SWIPE_HINT_DISMISS_MS = 5200;
+const PAGE_TRANSITION_MS = 220;
 
 const state = {
   lang: null,
@@ -17,6 +26,7 @@ const state = {
   i18nDict: {},
   scheme: null,
   readerResizeHandler: null,
+  readerSwipeCleanup: null,
   signalCode: null,
   heroRotationTimer: null,
   heroTransitionTimer: null,
@@ -228,6 +238,13 @@ function clearReaderResizeHandler() {
   }
 }
 
+function clearReaderSwipeHandler() {
+  if (state.readerSwipeCleanup) {
+    state.readerSwipeCleanup();
+    state.readerSwipeCleanup = null;
+  }
+}
+
 function clearHeroRotation() {
   if (state.heroRotationTimer) {
     clearTimeout(state.heroRotationTimer);
@@ -237,6 +254,77 @@ function clearHeroRotation() {
     clearTimeout(state.heroTransitionTimer);
     state.heroTransitionTimer = null;
   }
+}
+
+function isMobileReaderInteraction() {
+  if (typeof window.matchMedia !== 'function') return false;
+  return (
+    window.matchMedia(MOBILE_READER_MEDIA).matches &&
+    window.matchMedia(COARSE_POINTER_MEDIA).matches
+  );
+}
+
+function hasSeenSwipeHint() {
+  try {
+    return localStorage.getItem(SWIPE_HINT_STORAGE_KEY) === '1';
+  } catch (_error) {
+    return false;
+  }
+}
+
+function markSwipeHintSeen() {
+  try {
+    localStorage.setItem(SWIPE_HINT_STORAGE_KEY, '1');
+  } catch (_error) {
+    // Ignore localStorage write failures.
+  }
+}
+
+function dismissSwipeHint(screen, persist = true) {
+  const hint = screen.querySelector('.swipe-hint');
+  if (!hint) return;
+
+  hint.classList.add('is-dismissing');
+  window.setTimeout(() => {
+    hint.remove();
+  }, 180);
+
+  if (persist) markSwipeHintSeen();
+}
+
+function maybeShowSwipeHint(screen) {
+  if (!isMobileReaderInteraction() || hasSeenSwipeHint()) return null;
+
+  const hint = document.createElement('div');
+  hint.className = 'swipe-hint';
+  hint.setAttribute('aria-hidden', 'true');
+  hint.innerHTML = `<span class="swipe-hint-arrow">←</span><span>${escapeHtml(t('reader.swipeHint', 'Swipe to continue'))}</span><span class="swipe-hint-arrow">→</span>`;
+  screen.appendChild(hint);
+
+  return window.setTimeout(() => {
+    dismissSwipeHint(screen);
+  }, SWIPE_HINT_DISMISS_MS);
+}
+
+function shouldHandleReaderSwipe(startX, startY, endX, endY, viewportWidth = window.innerWidth) {
+  if (startX <= SWIPE_EDGE_GUARD_PX || startX >= viewportWidth - SWIPE_EDGE_GUARD_PX) {
+    return false;
+  }
+
+  const deltaX = endX - startX;
+  const deltaY = endY - startY;
+  const absX = Math.abs(deltaX);
+  const absY = Math.abs(deltaY);
+
+  return (
+    absX >= SWIPE_HORIZONTAL_THRESHOLD_PX &&
+    absY <= SWIPE_VERTICAL_LIMIT_PX &&
+    absX >= absY * SWIPE_DOMINANCE_RATIO
+  );
+}
+
+function getSwipeDirection(startX, endX) {
+  return endX < startX ? 1 : -1;
 }
 
 async function loadI18n(lang) {
@@ -538,6 +626,7 @@ function startHeroRotation() {
 
 async function renderLanding() {
   clearReaderResizeHandler();
+  clearReaderSwipeHandler();
   clearHeroRotation();
   state.signalCode = null;
   state.lang = null;
@@ -594,6 +683,7 @@ async function renderLanding() {
 
 function renderSignup() {
   clearReaderResizeHandler();
+  clearReaderSwipeHandler();
   clearHeroRotation();
 
   app.innerHTML = `
@@ -652,6 +742,7 @@ function renderSignup() {
 
 function renderSignalGate() {
   clearReaderResizeHandler();
+  clearReaderSwipeHandler();
   clearHeroRotation();
 
   app.innerHTML = `
@@ -701,6 +792,7 @@ function renderSignalGate() {
 }
 
 async function renderChapter(file) {
+  clearReaderSwipeHandler();
   app.innerHTML = `<p>${escapeHtml(t('loading.markdown', 'Loading markdown...'))}</p>`;
 
   try {
@@ -723,56 +815,95 @@ async function renderChapter(file) {
 
     const indicator = document.getElementById('page-indicator');
     state.pageIndex = 0;
+    let swipeHintTimer = null;
 
-    const renderPages = () => {
-      state.pages = buildPagesFromHtml(safeHtml, screen);
-      state.pageIndex = Math.min(state.pageIndex, state.pages.length - 1);
-      screen.innerHTML = state.pages[state.pageIndex] || '<p></p>';
+    const updatePageIndicator = () => {
       indicator.textContent = tf('reader.pageIndicator', 'PAGE {current} / {total}', {
         current: state.pageIndex + 1,
         total: state.pages.length,
       });
     };
 
-    renderPages();
+    const setReaderPage = (transitionDirection = 0) => {
+      screen.classList.remove('is-transitioning-next', 'is-transitioning-back');
+      screen.innerHTML = state.pages[state.pageIndex] || '<p></p>';
+      updatePageIndicator();
+      swipeHintTimer = maybeShowSwipeHint(screen);
 
-    document.getElementById('reader-back').addEventListener('click', () => {
-      if (state.pageIndex > 0) {
-        state.pageIndex -= 1;
-        screen.innerHTML = state.pages[state.pageIndex] || '<p></p>';
-        indicator.textContent = tf('reader.pageIndicator', 'PAGE {current} / {total}', {
-          current: state.pageIndex + 1,
-          total: state.pages.length,
-        });
-        return;
+      if (!transitionDirection) return;
+
+      const transitionClass = transitionDirection > 0 ? 'is-transitioning-next' : 'is-transitioning-back';
+      window.requestAnimationFrame(() => {
+        screen.classList.add(transitionClass);
+        window.setTimeout(() => {
+          screen.classList.remove(transitionClass);
+        }, PAGE_TRANSITION_MS);
+      });
+    };
+
+    const goToAdjacentPage = (direction, options = {}) => {
+      const nextIndex = state.pageIndex + direction;
+      if (nextIndex >= 0 && nextIndex < state.pages.length) {
+        if (swipeHintTimer) {
+          window.clearTimeout(swipeHintTimer);
+          swipeHintTimer = null;
+        }
+        dismissSwipeHint(screen);
+        state.pageIndex = nextIndex;
+        setReaderPage(options.animate === false ? 0 : direction);
+        return true;
+      }
+
+      return false;
+    };
+
+    const goReaderBack = () => {
+      if (goToAdjacentPage(-1)) {
+        return true;
       }
 
       if (file === PREFACE_FILE) {
         updateHistory('/', null);
         renderRoute().catch(renderFatalError);
-        return;
+        return true;
       }
 
       renderSignalGate();
-    });
+      return true;
+    };
 
-    document.getElementById('reader-next').addEventListener('click', () => {
-      if (state.pageIndex < state.pages.length - 1) {
-        state.pageIndex += 1;
-        screen.innerHTML = state.pages[state.pageIndex] || '<p></p>';
-        indicator.textContent = tf('reader.pageIndicator', 'PAGE {current} / {total}', {
-          current: state.pageIndex + 1,
-          total: state.pages.length,
-        });
-        return;
+    const goReaderNext = () => {
+      if (goToAdjacentPage(1)) {
+        return true;
       }
 
       if (file === PREFACE_FILE) {
         renderSignalGate();
-        return;
+        return true;
       }
 
       renderSignup();
+      return true;
+    };
+
+    const renderPages = () => {
+      if (swipeHintTimer) {
+        window.clearTimeout(swipeHintTimer);
+        swipeHintTimer = null;
+      }
+      state.pages = buildPagesFromHtml(safeHtml, screen);
+      state.pageIndex = Math.min(state.pageIndex, state.pages.length - 1);
+      setReaderPage(0);
+    };
+
+    renderPages();
+
+    document.getElementById('reader-back').addEventListener('click', () => {
+      goReaderBack();
+    });
+
+    document.getElementById('reader-next').addEventListener('click', () => {
+      goReaderNext();
     });
 
     clearReaderResizeHandler();
@@ -780,6 +911,58 @@ async function renderChapter(file) {
       renderPages();
     };
     window.addEventListener('resize', state.readerResizeHandler);
+
+    const installSwipeNavigation = () => {
+      let touchStart = null;
+
+      const onTouchStart = (event) => {
+        if (!isMobileReaderInteraction() || event.touches.length !== 1) {
+          touchStart = null;
+          return;
+        }
+
+        const touch = event.touches[0];
+        touchStart = {
+          x: touch.clientX,
+          y: touch.clientY,
+        };
+      };
+
+      const onTouchEnd = (event) => {
+        if (!touchStart || event.changedTouches.length !== 1 || !isMobileReaderInteraction()) {
+          touchStart = null;
+          return;
+        }
+
+        const touch = event.changedTouches[0];
+        const start = touchStart;
+        touchStart = null;
+
+        if (!shouldHandleReaderSwipe(start.x, start.y, touch.clientX, touch.clientY)) {
+          return;
+        }
+
+        const direction = getSwipeDirection(start.x, touch.clientX);
+        const handled = direction > 0 ? goReaderNext() : goReaderBack();
+        if (handled) {
+          event.preventDefault();
+        }
+      };
+
+      screen.addEventListener('touchstart', onTouchStart, { passive: true });
+      screen.addEventListener('touchend', onTouchEnd, { passive: false });
+
+      return () => {
+        if (swipeHintTimer) {
+          window.clearTimeout(swipeHintTimer);
+          swipeHintTimer = null;
+        }
+        screen.removeEventListener('touchstart', onTouchStart);
+        screen.removeEventListener('touchend', onTouchEnd);
+      };
+    };
+
+    state.readerSwipeCleanup = installSwipeNavigation();
   } catch (error) {
     app.innerHTML = `<p>${escapeHtml(error.message)}</p>`;
   }
@@ -795,6 +978,7 @@ async function renderPreface() {
 
 function renderFatalError(error) {
   clearReaderResizeHandler();
+  clearReaderSwipeHandler();
   clearHeroRotation();
   app.innerHTML = `<p>${escapeHtml(error.message)}</p>`;
 }
