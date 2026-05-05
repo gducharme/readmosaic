@@ -184,3 +184,13 @@ targets:
     writing_direction: LTR
     morphology: fusional
     honorifics: T-V distinction
+
+  - code: sv
+    name: Swedish
+    l1_millions: 10
+    primary_script: Latin
+    writing_direction: LTR
+    segmentation: whitespace
+    morphology: fusional
+    honorifics: minimal
+    notes: "Use contemporary Standard Swedish with natural literary cadence."
